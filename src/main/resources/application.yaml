@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: sbatch-async-rest-order-enrichment
+
+  batch:
+    jdbc:
+      initialize-schema: always
+
+  datasource:
+    jdbcUrl: jdbc:mysql://localhost:3306/sbatch_execution
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+app:
+  datasource:
+    jdbcUrl: jdbc:mysql://localhost:3306/sbatch_orderEnrichment?rewriteBatchedStatements=true
+    username: ${APP_DATASOURCE_USERNAME:root}
+    password: ${APP_DATASOURCE_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
